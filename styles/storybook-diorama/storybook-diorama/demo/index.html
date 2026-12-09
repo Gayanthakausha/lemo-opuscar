@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cone Wheels on a Curve</title>
+<link rel="stylesheet" href="/core/fonts/fonts.css">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+:root{--cream:#FFF4DC;--pill:rgba(46,41,84,.84);--shadow:#3A3470}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#CBDCF3 0%,#E6E6E2 52%,#F5E5C6 100%)}
+#stage,#vig,#caps{position:absolute;left:0;top:0;width:1920px;height:1080px}
+canvas{display:block}
+#vig{pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(58,52,112,0) 58%,rgba(58,52,112,.26) 100%)}
+.cap{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);opacity:0;white-space:nowrap;
+  font:600 58px/1.1 'Fredoka',sans-serif;color:var(--cream);background:var(--pill);padding:.24em .72em .28em;border-radius:999px}
+</style></head>
+<body><div id="stage"></div><div id="vig"></div><div id="caps"></div>
+<script type="module" src="main.js"></script></body></html>
