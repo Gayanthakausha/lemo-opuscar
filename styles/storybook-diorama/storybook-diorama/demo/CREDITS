@@ -1,0 +1,26 @@
+Cone Wheels on a Curve — Storybook Diorama 3D demo · asset sources and licences
+================================================================================
+
+No third-party music, samples, images, textures or 3D models are used. The picture is drawn in code.
+
+PICTURE
+  three.js r170 (0.170.0, MIT) — https://threejs.org · rounded boxes, tube and lathe geometry from its examples.
+  Every shape, texture (painterly blotches) and animation is generated in code.
+
+FONT
+  Fredoka (SIL Open Font License 1.1), subset in core/fonts/ (see core/fonts/OFL.md).
+
+MUSIC & SOUND
+  Nylon guitar: composed for this film (C major pentatonic, 96 bpm) and played by the physical-model
+  plucked string in core/audio/pluck.py (preset "nylon_guitar"). No recordings.
+  Foley (rail ticks, clack, whoosh, thump, pop, bird chirps, breeze): procedural, core/audio/sfx.py and demo/mix.py.
+
+VOICE
+  Kokoro-82M text-to-speech (hexgrad/Kokoro-82M, Apache License 2.0), run locally with
+  kokoro-onnx (thewh1teagle/kokoro-onnx, MIT). Voice "af_bella", speed 0.92. Model files: core/tts/.
+  Transcription check (faster-whisper, Whisper "base.en"): not run for this film; the model could not be downloaded.
+
+FACTS
+  Wheel taper, outward shift of the wheelset in a curve, equal angular speed on one axle and self-steering:
+  see demo/FACTS.md (Wikipedia "Wheelset (rail transport)" and "Train wheel"; KTH paper "Track friendly bogie").
+  The cone slope, the shift and the bend radius are exaggerated toy values.

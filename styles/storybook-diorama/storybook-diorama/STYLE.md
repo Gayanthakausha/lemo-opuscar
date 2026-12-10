@@ -1,7 +1,7 @@
 # Storybook Diorama 3D — Style Prompt
 
 > A clean, top-down 3D diorama with the warmth of a storybook: simple toy-like shapes, matte materials, soft light. Made for explainers: one clear idea per shot, and colour is used to teach.
-> References (grammar only): the quiet picture-book explainers and tabletop-model films for the calm one-idea-per-shot pacing and the soft top light; hand-painted animated countryside films for the small life at the edges of the frame (swaying grass, drifting clouds). Never copy their characters, layouts, typefaces or music, and never name them in the film.
+> References (grammar only): quiet picture-book explainers and tabletop-model films for calm one-idea-per-shot pacing and soft top light; hand-painted countryside animation for the small life at the frame's edges. Never copy their characters, layouts, typefaces or music; never name them in the film.
 
 ## 1. Essence, and what it is not
 
@@ -13,7 +13,7 @@ A frame reads as this style when:
 - calm grass, drifting clouds and a small animal in a corner give the scene a pulse without taking attention;
 - colour teaches: the world is calm and low in saturation, and one to three bright accents mark what is being explained.
 
-Not a **Brick Toy** film (no studs, no glossy moulded plastic), not a **Tilt-shift Miniature** (not a photograph of real things: the geometry is simplified), not a **Low-poly Isometric Island** (smooth rounded forms, a perspective camera, one lesson instead of a place to explore), not a **Crayon World** or **Memphis Diorama** (no wax texture, no pattern clutter, no loud palette).
+Not **Brick Toy** (no studs, no glossy plastic), **Tilt-shift Miniature** (not a photograph; simplified geometry), **Low-poly Isometric Island** (smooth rounded forms, perspective camera, one lesson, not a place to explore), **Crayon World** or **Memphis Diorama** (no wax texture, no pattern clutter, no loud palette).
 
 ## 2. Materials & rendering
 
@@ -31,7 +31,6 @@ Not a **Brick Toy** film (no studs, no glossy moulded plastic), not a **Tilt-shi
 - **Teaching accents**: red, lime and blue, **at most 2–3 in any scene and never more than 3 in the film**. Give each accent one meaning for the whole film (for example: red = the part being explained, blue = what it is compared with, lime = the result) and keep it. An accent is the most saturated thing in the frame; if two things share an accent they must share its meaning.
 - **No pure black and no pure white** anywhere, including text, shadows and highlights. Darkest value is a deep blue-violet; lightest is a warm cream.
 - Light is warm and shadows are cool, in every shot.
-- Nothing decorative uses an accent colour.
 - *Example palette:* grass `#7ED957`, ballast `#D8CFC4`, wood `#8B5A3C`, steel `#8A94A0`; accents red `#FF4B3A`, lime `#C8F52A`, blue `#3B82F6`; shadow `#3A3470`; cream `#FFF4DC`.
 
 ## 4. Type & subtitles
@@ -40,7 +39,7 @@ Not a **Brick Toy** film (no studs, no glossy moulded plastic), not a **Tilt-shi
 - Captions are short (a line of about 25 characters; two lines at most), **large, in the bottom third of the frame**, cream text on a **soft dark pill** (deep blue-violet at about 80 % opacity, fully rounded ends). Never over busy areas: keep the subject in the upper two thirds so the caption never covers it.
 - **Never smaller than 48 px at 1080p.** Labels in the scene (numbers, names on a part) follow the same floor.
 - Reading time: hold every caption ≥ max(1.8 s, speech + 0.6 s), and long enough for its characters (about 15 per second, plus 1.5 s).
-- A caption arrives with a short ease-out rise and fade, and leaves with a fade. It never types on and never bounces.
+- A caption arrives with a short ease-out rise and fade and leaves with a fade; it never types on or bounces.
 
 ## 5. Motion quality
 
@@ -48,7 +47,7 @@ Not a **Brick Toy** film (no studs, no glossy moulded plastic), not a **Tilt-shi
 - **Ease everything** (ease-in-out; ease-out for arrivals). Objects that land or stop use a **tiny overshoot** (under about 6 % of the move) and settle.
 - **One meaningful thing moves at a time**, and a **pause of about 0.3 s follows each key action** so the eye can catch up. Ambient life (sway, clouds, petals, a bird) may continue, small and slow, but never competes with the action.
 - **Highlight strips draw on**: when something is being explained, a coloured strip travels along it (an edge, a rail, a path) from one end to the other, with an eased head, and stays lit while it is the topic.
-- Things appear by growing from their own base with a soft overshoot, or by sliding in along their own path. They disappear by shrinking into their base or by sliding out. They never pop.
+- Things appear by growing from their own base with a soft overshoot, or sliding in along their own path, and leave the same way. They never pop.
 - Cause and effect stay physical: a rolling thing turns by distance ÷ radius.
 
 ## 6. Camera grammar
@@ -86,17 +85,15 @@ Not a **Brick Toy** film (no studs, no glossy moulded plastic), not a **Tilt-shi
 
 - **Black or grey shadows** make the toy look dead. Keep the fill cool and the shadow colour blue-violet.
 - **Plastic shine** creeps in from default materials. Set roughness high and keep the environment dim.
-- **A flat top-down view loses depth.** Keep a little perspective, a low enough key light for forms to cast shadows, and a rounded base under the model.
+- **A flat top-down view loses depth.** Keep a little perspective, a key light low enough to cast shadows, and a rounded base.
 - **Accent creep.** A fourth accent, or an accent used for decoration, spoils the lesson. Count the accents in every still.
 - **Captions on busy grass.** Always on a pill, always in the bottom third.
 - **Thin strips flicker** on the ground (z-fighting). Lift them slightly and use a polygon offset.
-- **Moving everything at once.** If the viewer cannot say what moved, only the key action moves.
 - **Randomness that depends on the frame order** (sway, petals) makes frames differ between workers. Drive all ambience from `t` and a seeded generator.
-- **Soft shadows are expensive** on software rendering: keep the shadow map modest and the shadow area tight around the action.
 
 ## 10. Engine
 
-*(To be filled in with the demo's files and main functions.)*
+In `demo/`: `engine.js` (the kit: `PAL`, matte `mat`, rounded boxes `rb`, seamless `blotchTexture`, `lighting` with one warm key and a cool fill, `diorama` base with a violet shadow catcher, swaying `tufts`, `tree`, drifting `cloud`, `bird`, `butterfly`, `petals`, and `drawOn` for strips that draw on, with `circlePoints` for rings), `timeline.js` (beat grid, shots, captions, key moments), `main.js` (the film: track path `P(s)`, rails, cone-wheel lathe, vehicles, action curves, camera route with `track()`, `render(t)`, `TEXTS`, sound cues `EV`), `index.html` (CSS sky gradient, vignette, caption pill), `mix.py`, `build.sh`. Everything is a pure function of `t`; no `Math.random`. Grain is added by ffmpeg, never in the page. A new film keeps `engine.js` and `index.html`, and writes its own `timeline.js` and `main.js`. Software rendering: about 2 s per frame.
 
 ## 11. Variation space
 

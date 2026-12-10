@@ -1,19 +1,19 @@
 {
- "slug": "my-style",
- "num": "",
- "en": "My Style",
- "cn": "我的风格",
- "category_en": "Graphic & Type",
- "category_cn": "平面排版",
- "film": "Title of the Demo Film",
- "film_cn": "demo 片的中文片名",
- "line": "One sentence: what happens in the demo film.",
- "line_cn": "一句话：demo 片里发生了什么。",
+ "slug": "storybook-diorama",
+ "num": "100",
+ "en": "Storybook Diorama 3D",
+ "cn": "故事书立体微缩",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Cone Wheels on a Curve",
+ "film_cn": "弯道上的锥形车轮",
+ "line": "A toy train has no steering wheel, yet it rounds a bend because its cone-shaped wheels roll bigger on the outer rail.",
+ "line_cn": "玩具火车没有方向盘，却能拐弯，因为锥形车轮在外侧钢轨上滚得更大。",
  "uses": [
-  "Use one",
-  "Use two",
-  "Use three"
+  "Explainers",
+  "Science for kids",
+  "How things work"
  ],
- "frame_sec": 12.0,
- "dur": 0
+ "frame_sec": 8.5,
+ "dur": 15.0
 }
